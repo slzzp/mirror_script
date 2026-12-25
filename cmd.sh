@@ -1,6 +1,6 @@
 #!/bin/sh
 
-if [ "${MACHTYPE}" = "arm64-apple-darwin24" ]; then
+if [ "${MACHTYPE}" = "arm64-apple-darwin24" -o `uname` = "Darwin" ]; then
   # MAC
   OSNAME=ios
 
@@ -25,7 +25,7 @@ if [ "${MACHTYPE}" = "arm64-apple-darwin24" ]; then
   WC="/usr/bin/wc"
   WGET="/opt/homebrew/bin/wget"
 else
-  # Linux
+  # Linux, default
   OSNAME=linux
 
   AWK="/usr/bin/awk"
