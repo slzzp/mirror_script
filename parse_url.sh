@@ -126,6 +126,26 @@ ARGL=`${ECHO} "${ARGS}" | ${AWK} -F\& '{printf("%s",$12);}'`
 ARGLN=`${ECHO} "${ARGL}" | ${AWK} -F= '{printf("%s",$1);}'`
 ARGLV=`${ECHO} "${ARGL}" | ${AWK} -F= '{printf("%s",$2);}'`
 
+ARGM=`${ECHO} "${ARGS}" | ${AWK} -F\& '{printf("%s",$13);}'`
+ARGMN=`${ECHO} "${ARGM}" | ${AWK} -F= '{printf("%s",$1);}'`
+ARGMV=`${ECHO} "${ARGM}" | ${AWK} -F= '{printf("%s",$2);}'`
+
+ARGN=`${ECHO} "${ARGS}" | ${AWK} -F\& '{printf("%s",$14);}'`
+ARGNN=`${ECHO} "${ARGN}" | ${AWK} -F= '{printf("%s",$1);}'`
+ARGNV=`${ECHO} "${ARGN}" | ${AWK} -F= '{printf("%s",$2);}'`
+
+ARGO=`${ECHO} "${ARGS}" | ${AWK} -F\& '{printf("%s",$15);}'`
+ARGON=`${ECHO} "${ARGO}" | ${AWK} -F= '{printf("%s",$1);}'`
+ARGOV=`${ECHO} "${ARGO}" | ${AWK} -F= '{printf("%s",$2);}'`
+
+ARGP=`${ECHO} "${ARGS}" | ${AWK} -F\& '{printf("%s",$16);}'`
+ARGPN=`${ECHO} "${ARGP}" | ${AWK} -F= '{printf("%s",$1);}'`
+ARGPV=`${ECHO} "${ARGP}" | ${AWK} -F= '{printf("%s",$2);}'`
+
+ARGQ=`${ECHO} "${ARGS}" | ${AWK} -F\& '{printf("%s",$17);}'`
+ARGQN=`${ECHO} "${ARGQ}" | ${AWK} -F= '{printf("%s",$1);}'`
+ARGQV=`${ECHO} "${ARGQ}" | ${AWK} -F= '{printf("%s",$2);}'`
+
 
 # debug output
 if [ ${DEBUGMSG} -gt 0 ]; then
@@ -199,4 +219,19 @@ if [ ${DEBUGMSG} -gt 0 ]; then
     ${ECHO} "ARGL='${ARGL}'"
     ${ECHO} "ARGLN='${ARGLN}'"
     ${ECHO} "ARGLV='${ARGLV}'"
+    ${ECHO} "ARGM='${ARGM}'"
+    ${ECHO} "ARGMN='${ARGMN}'"
+    ${ECHO} "ARGMV='${ARGMV}'"
+    ${ECHO} "ARGN='${ARGN}'"
+    ${ECHO} "ARGNN='${ARGNN}'"
+    ${ECHO} "ARGNV='${ARGNV}'"
+    ${ECHO} "ARGO='${ARGO}'"
+    ${ECHO} "ARGON='${ARGON}'"
+    ${ECHO} "ARGOV='${ARGOV}'"
+    ${ECHO} "ARGP='${ARGP}'"
+    ${ECHO} "ARGPN='${ARGPN}'"
+    ${ECHO} "ARGPV='${ARGPV}'"
+    ${ECHO} "ARGQ='${ARGQ}'"
+    ${ECHO} "ARGQN='${ARGQN}'"
+    ${ECHO} "ARGQV='${ARGQV}'"
 fi
