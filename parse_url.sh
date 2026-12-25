@@ -52,6 +52,11 @@ PATHI=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$12);}'`
 PATHJ=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$13);}'`
 PATHK=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$14);}'`
 PATHL=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$15);}'`
+PATHM=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$16);}'`
+PATHN=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$17);}'`
+PATHO=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$18);}'`
+PATHP=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$19);}'`
+PATHQ=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$20);}'`
 
 FILENAMEARG=`${BASENAME} "${PARSEURL}"`
 FILENAME=`${ECHO} "${FILENAMEARG}" | ${AWK} -F? '{printf("%s",$1);}'`
@@ -171,6 +176,11 @@ if [ ${DEBUGMSG} -gt 0 ]; then
     ${ECHO} "PATHJ='${PATHJ}'"
     ${ECHO} "PATHK='${PATHK}'"
     ${ECHO} "PATHL='${PATHL}'"
+    ${ECHO} "PATHM='${PATHM}'"
+    ${ECHO} "PATHN='${PATHN}'"
+    ${ECHO} "PATHO='${PATHO}'"
+    ${ECHO} "PATHP='${PATHP}'"
+    ${ECHO} "PATHQ='${PATHQ}'"
 
     ${ECHO} "FILENAMEARG='${FILENAMEARG}'"
     ${ECHO} "FILENAME='${FILENAME}'"
