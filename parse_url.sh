@@ -23,10 +23,10 @@ fi
 
 
 # URL decode first for parse
-#   %26 -> &
-#   %2F -> /
-#   %3D -> =
-#   %3F -> ?
+# - %26 -> &
+# - %2F -> /
+# - %3D -> =
+# - %3F -> ?
 PARSEURL=`${ECHO} -n "${URL}" | ${SED} 's/%26/\&/g' | ${SED} 's/%2F/\//g' | ${SED} 's/%3D/\=/g' | ${SED} 's/%3F/\?/g'`
 
 # parse url
@@ -39,6 +39,8 @@ HOSTNAMEB=`${ECHO} "${HOSTNAME}" | ${AWK} -F. '{printf("%s",$2);}'`
 HOSTNAMEC=`${ECHO} "${HOSTNAME}" | ${AWK} -F. '{printf("%s",$3);}'`
 HOSTNAMED=`${ECHO} "${HOSTNAME}" | ${AWK} -F. '{printf("%s",$4);}'`
 HOSTNAMEE=`${ECHO} "${HOSTNAME}" | ${AWK} -F. '{printf("%s",$5);}'`
+HOSTNAMEF=`${ECHO} "${HOSTNAME}" | ${AWK} -F. '{printf("%s",$6);}'`
+HOSTNAMEG=`${ECHO} "${HOSTNAME}" | ${AWK} -F. '{printf("%s",$7);}'`
 
 PATHA=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$4);}'`
 PATHB=`${ECHO} "${PARSEURL}" | ${AWK} -F/ '{printf("%s",$5);}'`
@@ -163,6 +165,8 @@ if [ ${DEBUGMSG} -gt 0 ]; then
     ${ECHO} "HOSTNAMEC='${HOSTNAMEC}'"
     ${ECHO} "HOSTNAMED='${HOSTNAMED}'"
     ${ECHO} "HOSTNAMEE='${HOSTNAMEE}'"
+    ${ECHO} "HOSTNAMEF='${HOSTNAMEF}'"
+    ${ECHO} "HOSTNAMEG='${HOSTNAMEG}'"
 
     ${ECHO} "PATHA='${PATHA}'"
     ${ECHO} "PATHB='${PATHB}'"
