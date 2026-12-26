@@ -119,11 +119,27 @@ while [ ! -z "$1" ]; do
         continue
     fi
 
-    # set user (for x/twitter)
+    # set user
     if [ '-u' = "$1" ]; then
         shift
 
+        # process user url
+        . ~/work/mirror_script/parse_url.sh "$1"
+
+        # twitter/x user
+        if [ 'twitter.com' = "${HOSTNAME}" -o 'x.com' = "${HOSTNAME}" ]; then
+            if [ "${PATHA}" = "${FILENAME}" ]; then
+              DESTUSER="${PATHA}"
+              echo "USER(TWITTER/X) ${DESTUSER}"
+
+              shift
+              continue
+            fi
+        fi
+
         DESTUSER=`${ECHO} -n "$1"`
+        echo "USER ${DESTUSER}"
+
         shift
         continue
     fi
